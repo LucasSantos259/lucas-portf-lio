@@ -1,0 +1,390 @@
+/* Importa a fonte para um visual mais moderno */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+/* --- Reset e Configurações Globais --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); /* Fundo escuro/azul gradiente */
+    color: #e0e0e0;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+h1, h2, h3 {
+    color: #00e6e6; /* Verde-água para títulos */
+    margin-bottom: 20px;
+}
+
+/* --- CABEÇALHO PERFEITO --- */
+header {
+    background-color: rgba(0, 0, 0, 0.5); 
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px); 
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+}
+
+header h1 {
+    font-size: 1.5em;
+    margin: 0;
+    font-weight: 800;
+    color: #e0e0e0;
+    letter-spacing: 2px;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 35px;
+}
+
+header nav ul li a {
+    color: #e0e0e0;
+    font-weight: 600;
+    padding: 5px 0;
+    position: relative;
+    letter-spacing: 1px;
+}
+
+header nav ul li a::after { 
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: #00e6e6;
+    left: 0;
+    bottom: -8px; 
+    transition: width 0.4s ease-in-out;
+}
+
+header nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* --- SEÇÃO INICIAL (HERO) PERFEITA --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding-top: 100px; 
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+/* --- CSS PARA A FOTO DE PERFIL --- */
+.profile-picture {
+    margin-bottom: 40px;
+    box-shadow: 0 0 25px rgba(0, 230, 230, 0.8); /* Brilho de neon intenso */
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.profile-picture img {
+    width: 200px; /* Tamanho da foto ligeiramente maior */
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 7px solid #00e6e6; /* Borda mais grossa */
+}
+
+.profile-picture:hover {
+    transform: scale(1.08) rotate(-1deg); /* Efeito sutil de destaque no hover */
+}
+/* --- FIM CSS FOTO DE PERFIL --- */
+
+.saudacao {
+    font-size: 1.3em;
+    color: #b0b0b0;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    font-size: 3.5em;
+    color: #e0e0e0;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.hero .cargo {
+    font-size: 5em;
+    color: #00e6e6;
+    letter-spacing: 8px;
+    font-weight: 800;
+    text-shadow: 0 0 30px rgba(0, 230, 230, 1); /* Brilho mais forte */
+    margin-bottom: 30px;
+}
+
+.hero .descricao {
+    font-size: 1.2em;
+    max-width: 800px;
+    margin-bottom: 50px;
+    color: #d0d0d0;
+}
+
+.social-links a {
+    color: #e0e0e0;
+    font-size: 2.5em;
+    margin: 0 20px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #00e6e6;
+    transform: translateY(-8px);
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #00e6e6;
+    font-size: 2.5em;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-7px); }
+}
+
+/* --- SEÇÃO DE PROJETOS COM BLOCOS PERFEITOS --- */
+#projetos {
+    padding-top: 100px;
+    padding-bottom: 100px;
+    text-align: center;
+}
+
+#projetos h2 {
+    font-size: 3em;
+    margin-bottom: 80px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.projetos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 40px; 
+}
+
+.card-projeto {
+    background: rgba(255, 255, 255, 0.08); 
+    border-radius: 18px;
+    padding: 0;
+    text-align: center;
+    box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4); 
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px); 
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #e0e0e0;
+}
+
+.card-projeto:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 18px 70px 0 rgba(0, 230, 230, 0.6); 
+    border-color: #00e6e6;
+}
+
+.projeto-imagem-card {
+    width: 100%;
+    height: 200px; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.projeto-imagem-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card-projeto:hover .projeto-imagem-card img {
+    transform: scale(1.15); 
+}
+
+.projeto-info-card {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.projeto-info-card h3 {
+    color: #00e6e6;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.projeto-info-card p {
+    font-size: 1em;
+    color: #b0b0b0;
+    margin-bottom: 20px;
+}
+
+.tags-container {
+    margin-top: 10px;
+}
+
+.projeto-info-card .tags {
+    display: inline-block;
+    background-color: rgba(0, 230, 230, 0.15); 
+    color: #00e6e6;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 0.85em;
+    font-weight: 500;
+    margin: 4px;
+    transition: background-color 0.3s;
+}
+
+.card-projeto:hover .tags {
+    background-color: #00e6e6;
+    color: #0f0c29; 
+}
+
+/* --- RODAPÉ PERFEITO --- */
+footer {
+    background-color: rgba(0, 0, 0, 0.6);
+    text-align: center;
+    padding: 70px 0 40px 0;
+    margin-top: 80px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.7);
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+footer h2 {
+    font-size: 2.5em;
+    color: #00e6e6;
+    margin-bottom: 25px;
+}
+
+footer p {
+    max-width: 700px;
+    margin: 0 auto 35px auto;
+    color: #d0d0d0;
+}
+
+.email-link a {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #8aff8a;
+    transition: color 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.email-link a:hover {
+    color: #00e6e6;
+    letter-spacing: 1px;
+}
+
+.social-links-footer {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.social-links-footer a {
+    color: #e0e0e0;
+    font-size: 2.2em;
+    margin: 0 15px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links-footer a:hover {
+    color: #00e6e6;
+    transform: rotate(10deg);
+}
+
+.copyright {
+    font-size: 0.85em;
+    color: #888;
+    margin-top: 50px;
+}
+
+.copyright .fa-heart {
+    color: #dc3545;
+    margin: 0 5px;
+}
+
+/* --- Responsividade Perfeita (Mobile) --- */
+@media (max-width: 850px) {
+    .hero .cargo {
+        font-size: 3.5em;
+        letter-spacing: 4px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero .cargo {
+        font-size: 2.5em;
+        letter-spacing: 2px;
+    }
+    .profile-picture img {
+        width: 150px; /* Reduz foto no mobile */
+        height: 150px;
+    }
+    header .header-container {
+        flex-direction: column;
+    }
+    header nav ul {
+        margin-top: 15px;
+    }
+    header nav ul li {
+        margin: 0 10px;
+    }
+    .projetos-grid {
+        grid-template-columns: 1fr;
+    }
+}
